@@ -1,0 +1,23 @@
+#!/bin/bash
+
+USERNAME="Jeepguy2785"
+REPOS=("vortex-score-repair-frontend" "vortex-score-repair-backend" "vortex-score-repair-mobile" "vortex-score-repair-infra")
+
+for REPO in "${REPOS[@]}"; do
+  echo "🌠 Creating $REPO on GitHub..."
+  gh repo create $USERNAME/$REPO --public --confirm
+
+  echo "🚀 Publishing $REPO ..."
+  cd $REPO || exit
+
+  git init
+  git add .
+  git commit -m "Initial commit for $REPO"
+  git branch -M main
+  git remote add origin https://github.com/$USERNAME/$REPO.git
+  git push -u origin main
+
+  cd ..
+done
+
+echo "✅ All repos created and published successfully!"
